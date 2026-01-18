@@ -1,9 +1,45 @@
+:root {
+  /* Tier 1: Color Palette */
+  --color-white: #FFFFFF;
+  --color-black: #000000;
+  --color-white-translucent: rgba(255, 255, 255, 0.3);
+
+  /* Tier 2: Semantic (Functional) Colors */
+  --background-primary: var(--color-white);
+  --background-secondary: var(--color-black);
+  --text-primary: var(--color-black);
+  --text-secondary: var(--color-white);
+  --text-placeholder: var(--color-white-translucent);
+  --border-color: var(--color-white);
+
+  /* Opacity */
+  --opacity-muted: 0.7;
+  --opacity-muted-more: 0.5;
+
+  /* Typographic Scale */
+  --font-size-xs: 0.75rem;   /* Used for small text like in the header and footer */
+  --font-size-sm: 0.875rem;  /* Used for the logo title */
+  --font-size-md: 1rem;      /* Used for body copy */
+  --font-size-lg: 1.125rem;  /* Used for links and form inputs */
+  --font-size-xl: 1.5rem;    /* Used for subheadings */
+  --font-size-xxl: 3rem;     /* Used for large headings */
+  --font-size-xxxl: 4rem;    /* Used for the largest headings */
+  --font-size-hero: 14vw;    /* Special variable for the main hero text */
+
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+
+  --letter-spacing-tight: -0.05em;
+  --letter-spacing-wide: 0.2em;
+  --letter-spacing-normal: -0.02em;
+}
+
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 body {
     font-family: 'Inter', sans-serif;
-    background-color: #FFFFFF;
-    color: #000000;
+    background-color: var(--background-primary);
+    color: var(--text-primary);
     margin: 0;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -22,21 +58,21 @@ header {
     justify-content: space-between;
     padding: 2rem;
     z-index: 100;
-    background-color: white;
+    background-color: var(--color-white);
 }
 
 header .logo h1 {
-    font-size: 0.875rem;
-    font-weight: 700;
-    letter-spacing: -0.05em;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: var(--letter-spacing-tight);
     text-transform: uppercase;
 }
 
 header .logo p {
-    font-size: 0.75rem;
-    opacity: 0.5;
+    font-size: var(--font-size-xs);
+    opacity: var(--opacity-muted-more);
     text-transform: uppercase;
-    letter-spacing: 0.2em;
+    letter-spacing: var(--letter-spacing-wide);
     margin-top: 0.25rem;
 }
 
@@ -45,14 +81,14 @@ header nav {
 }
 
 header nav p:first-child {
-    font-size: 0.75rem;
-    opacity: 0.5;
+    font-size: var(--font-size-xs);
+    opacity: var(--opacity-muted-more);
     text-transform: uppercase;
-    letter-spacing: 0.2em;
+    letter-spacing: var(--letter-spacing-wide);
 }
 
 header nav p:last-child {
-    font-size: 0.75rem;
+    font-size: var(--font-size-xs);
     text-transform: uppercase;
     margin-top: 0.25rem;
 }
@@ -71,10 +107,10 @@ main {
 }
 
 .hero h2 {
-    font-size: 14vw;
-    font-weight: 800;
+    font-size: var(--font-size-hero);
+    font-weight: var(--font-weight-extrabold);
     line-height: 0.85;
-    letter-spacing: -0.05em;
+    letter-spacing: var(--letter-spacing-tight);
     text-transform: uppercase;
 }
 
@@ -88,17 +124,16 @@ main {
 
 .hero-footer p {
     max-width: 50vw;
-    font-size: 1rem;
-    font-size: 1rem;
+    font-size: var(--font-size-md);
     line-height: 1.6;
-    opacity: 0.7;
+    opacity: var(--opacity-muted);
 }
 
 .hero-footer span {
-    font-size: 0.75rem;
+    font-size: var(--font-size-xs);
     text-transform: uppercase;
-    letter-spacing: 0.2em;
-    font-weight: 700;
+    letter-spacing: var(--letter-spacing-wide);
+    font-weight: var(--font-weight-bold);
 }
 
 .gallery {
@@ -176,9 +211,9 @@ main {
 }
 
 .workflow h2 {
-    font-size: 4rem;
-    font-weight: 800;
-    letter-spacing: -0.05em;
+    font-size: var(--font-size-xxxl);
+    font-weight: var(--font-weight-extrabold);
+    letter-spacing: var(--letter-spacing-tight);
     text-transform: uppercase;
     line-height: 0.9;
     margin-bottom: 4rem;
@@ -197,24 +232,24 @@ main {
 }
 
 .workflow-item h3 {
-    font-size: 1.5rem;
-    font-weight: 700;
-    letter-spacing: -0.02em;
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: var(--letter-spacing-normal);
     text-transform: uppercase;
     margin-bottom: 1.5rem;
 }
 
 .workflow-item p {
-    font-size: 1rem;
+    font-size: var(--font-size-md);
     line-height: 1.6;
-    opacity: 0.7;
+    opacity: var(--opacity-muted);
 }
 
 .workflow-item ul {
     list-style: none;
     padding: 0;
     margin: 0;
-    opacity: 0.7;
+    opacity: var(--opacity-muted);
 }
 
 .workflow-item ul li {
@@ -224,22 +259,22 @@ main {
 }
 
 .workflow-item ul li span {
-    font-weight: 700;
+    font-weight: var(--font-weight-bold);
     margin-right: 1rem;
 }
 
 .workflow-item a {
-    font-size: 1.125rem;
-    font-weight: 800;
-    letter-spacing: -0.05em;
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-extrabold);
+    letter-spacing: var(--letter-spacing-tight);
     text-transform: uppercase;
     text-decoration: none;
-    color: #000;
+    color: var(--text-primary);
 }
 
 .contact {
-    background-color: #000;
-    color: #fff;
+    background-color: var(--background-secondary);
+    color: var(--text-secondary);
     padding: 8rem 2rem;
     margin: 0 -2rem; /* Counteract main padding */
 }
@@ -264,9 +299,9 @@ main {
 }
 
 .contact-text h3 {
-    font-size: 3rem;
-    font-weight: 800;
-    letter-spacing: -0.05em;
+    font-size: var(--font-size-xxl);
+    font-weight: var(--font-weight-extrabold);
+    letter-spacing: var(--letter-spacing-tight);
     text-transform: uppercase;
     line-height: 1;
     margin-bottom: 2rem;
@@ -274,16 +309,16 @@ main {
 
 .contact-text p {
     max-width: 400px;
-    font-size: 1.125rem;
+    font-size: var(--font-size-lg);
     line-height: 1.6;
-    opacity: 0.7;
+    opacity: var(--opacity-muted);
     margin-bottom: 2rem;
 }
 
 .contact-text a {
-    font-size: 1.125rem;
+    font-size: var(--font-size-lg);
     text-decoration: none;
-    color: #fff;
+    color: var(--text-secondary);
 }
 
 .social-links {
@@ -293,7 +328,7 @@ main {
 }
 
 .social-links a {
-    opacity: 0.7;
+    opacity: var(--opacity-muted);
     transition: opacity 0.3s;
 }
 
@@ -315,42 +350,42 @@ main {
 .contact-form textarea {
     background-color: transparent;
     border: 0;
-    border-bottom: 1px solid #fff;
-    color: #fff;
-    font-size: 1.125rem;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    font-size: var(--font-size-lg);
     padding: 1rem 0;
 }
 
 .contact-form input::placeholder,
 .contact-form textarea::placeholder {
-    color: rgba(255, 255, 255, 0.3);
+    color: var(--text-placeholder);
 }
 
 .contact-form button {
     background-color: transparent;
-    border: 2px solid #fff;
-    color: #fff;
+    border: 2px solid var(--border-color);
+    color: var(--text-secondary);
     padding: 1rem 2.5rem;
-    font-size: 1.125rem;
-    font-weight: 700;
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-bold);
     text-transform: uppercase;
-    letter-spacing: -0.02em;
+    letter-spacing: var(--letter-spacing-normal);
     cursor: pointer;
     align-self: flex-start;
     transition: background-color 0.3s, color 0.3s;
 }
 
 .contact-form button:hover {
-    background-color: #fff;
-    color: #000;
+    background-color: var(--color-white);
+    color: var(--color-black);
 }
 
 footer {
     display: flex;
     justify-content: space-between;
     padding: 2rem;
-    font-size: 0.75rem;
+    font-size: var(--font-size-xs);
     text-transform: uppercase;
-    letter-spacing: 0.2em;
+    letter-spacing: var(--letter-spacing-wide);
     opacity: 0.4;
 }
